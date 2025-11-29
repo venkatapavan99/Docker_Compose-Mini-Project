@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Frontend App</title>
+  </head>
+  <body style="font-family: Arial; padding: 20px;">
+    <h2>Simple Frontend 🚀</h2>
+    <p>Data fetched from backend:</p>
+
+    <ul id="userList"></ul>
+
+    <script>
+      fetch("http://backend:5000/api/users")
+        .then(res => res.json())
+        .then(data => {
+          const list = document.getElementById("userList");
+          data.forEach((item) => {
+            const li = document.createElement("li");
+            li.textContent = item.name;
+            list.appendChild(li);
+          });
+        })
+        .catch((err) => console.log("Error:", err));
+    </script>
+  </body>
+</html>
